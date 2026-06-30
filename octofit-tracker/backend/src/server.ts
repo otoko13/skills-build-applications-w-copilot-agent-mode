@@ -1,5 +1,5 @@
 import express from 'express';
-import mongoose from 'mongoose';
+import { connectToDatabase } from './config/database';
 import { Activity } from './models/activity';
 import { LeaderboardEntry } from './models/leaderboard';
 import { Team } from './models/team';
@@ -8,7 +8,6 @@ import { Workout } from './models/workout';
 
 const app = express();
 const PORT = process.env.PORT || 8000;
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/octofit_db';
 const codespaceName = process.env.CODESPACE_NAME;
 const baseUrl = codespaceName
   ? `https://${codespaceName}-8000.app.github.dev`
@@ -56,7 +55,7 @@ app.get(['/api/workouts', '/api/workouts/'], async (_req, res) => {
 
 const start = async () => {
   try {
-    await mongoose.connect(MONGO_URI);
+    await connectToDatabase();
     console.log('Connected to MongoDB');
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
