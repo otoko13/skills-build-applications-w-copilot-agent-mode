@@ -11,11 +11,11 @@ const team_1 = require("./models/team");
 const user_1 = require("./models/user");
 const workout_1 = require("./models/workout");
 const app = (0, express_1.default)();
-const PORT = process.env.PORT || 8000;
+const PORT = Number(process.env.PORT) || 8000;
 const codespaceName = process.env.CODESPACE_NAME;
 const baseUrl = codespaceName
-    ? `https://${codespaceName}-8000.app.github.dev`
-    : 'http://localhost:8000';
+    ? `https://${codespaceName}-${PORT}.app.github.dev`
+    : `http://localhost:${PORT}`;
 app.use(express_1.default.json());
 app.get('/', (_req, res) => {
     res.json({
